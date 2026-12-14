@@ -15,6 +15,7 @@ use Exception;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Log;
 
 class PublicationController extends Controller
 {
@@ -116,6 +117,117 @@ class PublicationController extends Controller
             ]);
         }
     }
+
+// public function savePublications(Request $request)
+// {
+//     // Step 1: Validate before starting the database transaction
+//     $validator = Validator::make($request->all(), [
+//         'publication_type' => 'required',
+//         'title'            => 'required|string|max:255',
+//         'description'      => 'nullable|string',
+//         'publish_date'     => 'required|date',
+//         'doc_no'           => 'nullable|string|max:255',
+//         'start_date'       => 'nullable|date',
+//         'end_date'         => 'nullable|date',
+//         'doc_name'         => 'required|file|mimetypes:application/pdf|max:5120',
+//     ], [
+//         'doc_name.required'  => 'Please upload a PDF document.',
+//         'doc_name.file'      => 'The uploaded document must be a valid file.',
+//         'doc_name.mimetypes' => 'Only PDF files are allowed.',
+//         'doc_name.max'       => 'Maximum allowed file size is 5 MB.',
+//     ]);
+
+//     if ($validator->fails()) {
+//         return redirect()->back()
+//             ->withErrors($validator)
+//             ->withInput();
+//     }
+
+//     // Step 2: Confirm that the PDF was uploaded successfully
+//     if (!$request->hasFile('doc_name') ||
+//         !$request->file('doc_name')->isValid()) {
+
+//         return redirect()->back()
+//             ->withErrors(['doc_name' => 'PDF upload failed. Please try again.'])
+//             ->withInput();
+//     }
+
+//     $file = $request->file('doc_name');
+
+//     $filePath = base_path('uploads');
+//     $savedFilePath = null;
+
+//     try {
+//         // Step 3: Create uploads directory if it does not exist
+//         File::ensureDirectoryExists($filePath);
+
+//         DB::beginTransaction();
+
+//         // Step 4: Insert publication details
+//         $created = Publications::create([
+//             'publication_type' => $request->publication_type,
+//             'title'             => $request->title,
+//             'description'       => $request->description,
+//             'publish_date'      => $request->publish_date,
+//             'doc_no'            => $request->doc_no,
+//             'start_date'        => $request->start_date,
+//             'end_date'          => $request->end_date,
+//             'status'            => 1,
+//             'created_at'        => now(),
+//             'updated_at'        => now(),
+//         ]);
+
+//         // Step 5: Generate one consistent filename
+//         $extension = strtolower($file->extension());
+
+//         $filename = 'doc_name' . time() . $created->id . '.' . $extension;
+
+//         // Step 6: Save the PDF
+//         $file->move($filePath, $filename);
+
+//         $savedFilePath = $filePath . DIRECTORY_SEPARATOR . $filename;
+
+//         // Step 7: Store the relative path and Base64 content
+//         $docPath = 'uploads/' . $filename;
+
+//         $fileBase64 = base64_encode(
+//             file_get_contents($savedFilePath)
+//         );
+
+//         $created->update([
+//             'doc_name'       => $docPath,
+//             'file_base64'    => $fileBase64,
+//             'encoded_status' => 1,
+//             'updated_at'     => now(),
+//         ]);
+
+//         DB::commit();
+
+//         return redirect()->route('publications-list')
+//             ->with('success', 'Publication uploaded successfully.');
+
+//     } catch (\Throwable $e) {
+
+//         DB::rollBack();
+
+//         // Remove uploaded file if database operation fails
+//         if ($savedFilePath && File::exists($savedFilePath)) {
+//             File::delete($savedFilePath);
+//         }
+
+//         Log::error('Publication upload failed', [
+//             'message' => $e->getMessage(),
+//             'file'    => $e->getFile(),
+//             'line'    => $e->getLine(),
+//         ]);
+
+//         return redirect()->route('upload-publications')
+//             ->withErrors([
+//                 'errors' => 'Publication upload failed. Please check the Laravel log.'
+//             ]);
+//     }
+// }
+
     public function lists(Request $request)
     {
         $query = Publications::query();

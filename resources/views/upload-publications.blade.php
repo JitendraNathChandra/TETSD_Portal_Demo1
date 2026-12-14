@@ -26,9 +26,11 @@
                     </div>
                 @endif
             </div>
-            <form class="new-added-form" method="post" class="employee-form"
+            {{--<form class="new-added-form" method="post" class="employee-form"
                 action="{{ url()->secure('/save-publications') }}" enctype="multipart/form-data">
-                {{-- action="{{ route('save-publications') }}" jnc --}}
+                 jnc --}}
+            <form class="new-added-form" method="post" class="employee-form"
+                action="{{ route('save-publications') }}" enctype="multipart/form-data">
                 @csrf
                 <div class="form-row">
                     <div class="form-group col-md-6">

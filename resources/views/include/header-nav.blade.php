@@ -17,26 +17,35 @@ if ($name == 'home') {
 }
 ?>
 
-<div class="logo-wrap" style="padding: 4px 0px;box-sizing: border-box;">
+<div class="logo-wrap">
     <div class="container">
-        <div class="row">
+        <div class="row align-items-center">
             @if (!request()->routeIs('industry-registration') && !request()->routeIs('candidate-registration'))
-                <div class="logo col-lg-2 col-md-2 col-sm-2 col-xs-5">
+                <div class="col-3 col-md-2 text-start">
                     <a href="{{ config('app.url') }}" class="logo d-flex" style="">
-                        <img src="{{ env('APP_URL') . 'assets/images/logo-2.png' }}" alt="WBTETSD" class="">
+                        <img src="{{ env('APP_URL') . 'assets/images/logo-2.png' }}" alt="Government of West Bengal" class="header-left-logo">
                     </a>
                 </div>
-                <div class="col-lg-8 col-md-8 col-sm-8 col-xs-0 mt-4">
-                    <span class="ftt" style="">Department of
+                <div class="col-6 col-md-8">
+                    <div class="department-title">
+                        
+                    Department of Technical Education, Training and Skill Development
+                    <br>
+                    
+                    Government of West Bengal
+                    
+                        
+                    </div>
+                    <!-- <span class="ftt" style="">Department of
                         Technical
                         Education, Training and Skill
                         Development</br>
                         Government of West Bengal
-                    </span>
+                    </span> -->
                 </div>
-                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-5 mt-4">
-                    <!-- <img src="{{ env('APP_URL') . 'assets/images/utkarsh_bangla_logo.jpeg' }}" alt="WBTETSD" class=""
-                        style="float: right;"> -->
+                <div class="col-3 col-md-2 text-end">
+                    <img src="{{ env('APP_URL') . 'assets/images/KYPB.png' }}" alt="Department Logo" class="header-right-logo"
+                        style="float: right;"> 
                 </div>
             @endif
         </div>

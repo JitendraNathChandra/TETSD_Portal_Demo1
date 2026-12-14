@@ -36,7 +36,10 @@
                 </ul>
             </div>
             @endif
-            <form class="new-added-form" method="post" class="employee-form" action="{{ url()->secure('save-activity') }}"
+            {{-- <form class="new-added-form" method="post" class="employee-form" action="{{ url()->secure('save-activity') }}"
+                enctype="multipart/form-data"> jnc --}}
+                
+            <form class="new-added-form" method="post" class="employee-form" action="{{ route('save-activity') }}"
                 enctype="multipart/form-data">
                 @csrf
                 <div class="form-row">

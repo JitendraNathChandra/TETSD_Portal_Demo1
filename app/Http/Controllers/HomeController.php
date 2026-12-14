@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
-// use App\Models\User;
+use App\Models\User;
 use App\Models\Publications;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-// use Illuminate\Support\Facades\Auth;
-// use Illuminate\Support\Facades\Hash; // jnc off tem
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Contracts\Encryption\DecryptException;
 

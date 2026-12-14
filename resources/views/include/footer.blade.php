@@ -10,7 +10,7 @@
                 </a>
                 <div class="footer-contact pt-3">
                     <p style="font-size:larger; font-family: verdana;"> 3rd Floor, Plot No. B-7, AA-III, New Town Road,
-                        Opposite, Uniworld City, Newtown, Kolkata, West
+                        Opposite Uniworld City, Newtown, Kolkata, West
                         Bengal 700160, India</p>
                     <p style="font-size:larger; font-family: verdana;">West Bengal, India</p>
                     <p class="mt-3" style="font-size:larger; font-family: verdana;"><strong>Phone:</strong>
@@ -25,7 +25,7 @@
                             class="fa-brands fa-youtube"></i></a>
                     <a href="https://www.instagram.com/utkarshbangla?igsh=MWJsOXVpMDNoeXJ3dA==" target="_blank"><i
                             class="bi bi-instagram"></i></a>
-                    <a href="https://www.linkedin.com/company/utkarshbangla/
+                    <a href="https://in.linkedin.com/company/karmayogipaschimbanga
 " target="_blank"><i
                             class="bi bi-linkedin"></i></a>
                 </div>

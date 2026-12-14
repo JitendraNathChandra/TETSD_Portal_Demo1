@@ -30,11 +30,11 @@
             <div class="alert alert-success status d-none">
                 <span id="success"></span>
             </div>
-            <input type="hidden" name="status_url" id="status_url" value="{{ url()->secure('/change-status') }}">
-            {{-- <input type="hidden" name="status_url" id="status_url" value="{{ route('change-status') }}"> --}}
+            {{-- <input type="hidden" name="status_url" id="status_url" value="{{ url()->secure('/change-status') }}">jnc--}}
+            <input type="hidden" name="status_url" id="status_url" value="{{ route('change-status') }}"> 
             <input type="hidden" name="meta_token" id="meta_token" value="{{ csrf_token() }}">
-            <form class="mg-b-20" method="GET" action="{{ url()->secure('/publications-list') }}">
-            {{-- <form class="mg-b-20" method="GET" action="{{ route('publications-list') }}"> --}}
+            {{-- <form class="mg-b-20" method="GET" action="{{ url()->secure('/publications-list') }}"> jnc --}}
+            <form class="mg-b-20" method="GET" action="{{ route('publications-list') }}"> 
                 <div class="row gutters-8">
                     <div class="col-3-xxxl col-xl-3 col-lg-3 col-12 form-group">
                         <label for="publication-type" class="fw-bold">Publication Type <span
