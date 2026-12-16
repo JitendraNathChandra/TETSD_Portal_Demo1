@@ -113,6 +113,17 @@ class HomeController extends Controller
         //return view("publications-list", ['lists' => $lists]);
         return view('notices', ['lists' => $lists]);
     }
+    // NM New 15-12-2026
+    public function noticeLists()
+    {
+        $today = Carbon::today();
+        $query = Publications::query();
+        $query->where('publication_type', '11');
+        $query->where('status', '1');
+        //$query->where('end_date', '>=', $today);
+        $lists = $query->orderBy('id', 'DESC')->paginate(10);
+        return view('notices_lists', ['lists' => $lists]);
+    }
     public function policies()
     {
         $today = Carbon::today();

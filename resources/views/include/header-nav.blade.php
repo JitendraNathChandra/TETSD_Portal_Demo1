@@ -16,16 +16,99 @@ if ($name == 'home') {
     $apply = 'active';
 }
 ?>
+<style>
+    .logo-wrap {
+        /* padding: 15px 0; */
+        box-sizing: border-box;
+        background: #fff;
+    }
 
+    .header-left-logo {
+        width: 100%;
+        max-width: 200px;
+        height: auto;
+        display: block;
+    }
+
+    .header-right-logo {
+        width: 100%;
+        /* max-width: 130px; */
+        height: auto;
+        display: inline-block;
+    }
+
+    .department-title {
+        font-size: clamp(17px, 2vw, 26px);
+        font-weight: 400;
+        line-height: 1.5;
+        color: #222;
+        text-align: left;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 767px) {
+
+        .logo-wrap {
+            padding: 10px 0;
+        }
+
+        .header-left-logo {
+            max-width: 90px;
+        }
+
+        .header-right-logo {
+            max-width: 65px;
+        }
+
+        .department-title {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+    }
+
+    @media (max-width: 400px) {
+        .department-title {
+            font-size: 12px;
+        }
+    }
+</style>
+<!--<div class="logo-wrap" style="padding: 4px 0px;box-sizing: border-box;">
+    <div class="container">
+        <div class="row">
+            @if (!request()->routeIs('industry-registration') && !request()->routeIs('candidate-registration'))
+                <div class="logo col-lg-2 col-md-2 col-sm-2 col-xs-5">
+                    <a href="{{ config('app.url') }}" class="logo d-flex" style="">
+                        <img src="{{ env('APP_URL') . 'assets/images/logo-2.png' }}" alt="WBTETSD" class="">
+                    </a>
+                </div>
+                <div class="col-lg-8 col-md-8 col-sm-8 col-xs-0 mt-4">
+                    <span class="ftt" style="">Department of
+                        Technical
+                        Education, Training and Skill
+                        Development</br>
+                        Government of West Bengal
+                    </span>
+                </div>
+                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-5 mt-4">
+                    <img src="{{ env('APP_URL') . 'assets/images/KYPB.png' }}" alt="WBTETSD" class="" style="float: right;">
+                </div>
+            @endif
+        </div>
+    </div>
+
+</div>-->
 <div class="logo-wrap">
     <div class="container">
         <div class="row align-items-center">
             @if (!request()->routeIs('industry-registration') && !request()->routeIs('candidate-registration'))
+                <!-- Left Government Logo -->
                 <div class="col-3 col-md-2 text-start">
                     <a href="{{ config('app.url') }}" class="logo d-flex" style="">
                         <img src="{{ env('APP_URL') . 'assets/images/logo-2.png' }}" alt="Government of West Bengal" class="header-left-logo">
                     </a>
                 </div>
+
+                <!-- Department Name -->
                 <div class="col-6 col-md-8">
                     <div class="department-title">
                         
@@ -43,6 +126,8 @@ if ($name == 'home') {
                         Government of West Bengal
                     </span> -->
                 </div>
+
+                <!-- Right Logo -->
                 <div class="col-3 col-md-2 text-end">
                     <img src="{{ env('APP_URL') . 'assets/images/KYPB.png' }}" alt="Department Logo" class="header-right-logo"
                         style="float: right;"> 
@@ -121,6 +206,8 @@ if ($name == 'home') {
                         <ul>
                             <li><a href="{{ route('notices') }}" style="font-family: verdana;" class="dropdown-item">Gazette
                                     Notification</a></li>
+                            <li><a href="{{ route('notice-lists') }}" style="font-family: verdana;" class="dropdown-item">
+                                    Notices</a></li>
                         </ul>
                     </li>
                     <li class="dropdown"><a href="#" class="fw-bold"

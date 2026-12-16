@@ -82,6 +82,8 @@ Route::get('/organization-structure', [AboutController::class, "OrganizationStru
 Route::get('/our-mission', [AboutController::class, "OurMission"])->name("our-mission");
 Route::get('/tenders', [HomeController::class, "tenders"])->name("tenders");
 Route::get('/notices', [HomeController::class, "notices"])->name("notices");
+// NM New Notice work
+Route::get('/notice-lists', [HomeController::class, "noticeLists"])->name("notice-lists");
 Route::get('/policies', [HomeController::class, "policies"])->name("policies");
 Route::get('/best-practices', [HomeController::class, "bestPractices"])->name("best-practices");
 Route::get('/bgbs', [HomeController::class, "bgbs"])->name("bgbs");
@@ -122,6 +124,11 @@ Route::get('/documents/{id}/decode', [HomeController::class,'decodePdf'
 Route::middleware("auth")->group(function () {
     Route::view("/dashboard", "dashboard")->name("dashboard");
     Route::get('/upload-publications', [PublicationController::class, "index"])->name("upload-publications");
+    // NM new Notice work
+    Route::get('/upload-notices', [PublicationController::class, "uploadNotices"])->name("upload-notices");
+    Route::get('/notices-list', [PublicationController::class, "noticelists"])->name("notices-list");
+    Route::post('/save-notices', [PublicationController::class, "saveNotices"])->name("save-notices");
+    //////////////////////
     Route::get('/upload-activity-events', [ActivityController::class, "index"])->name("upload-activity-events");
     Route::post('/save-activity', [ActivityController::class, "saveActivity"])->name("save-activity");
     Route::post('/save-title', [ActivityController::class, "saveTitle"])->name("save-title");

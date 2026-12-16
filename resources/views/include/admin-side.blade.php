@@ -11,6 +11,8 @@
                 <a href="{{ route('dashboard') }}" class="nav-link"><i
                         class="flaticon-dashboard"></i><span>Dashboard</span></a>
             </li>
+            <!-- new NM 15-12-2026 -->
+            @if (Auth::check() && Auth::user()->user_type == 1)
             <li class="nav-item sidebar-nav-item">
                 <a href="#" class="nav-link"><i class="flaticon-books"></i><span>Publications</span></a>
                 <ul class="nav sub-group-menu">
@@ -31,6 +33,22 @@
                     <li class="nav-item">
                         <a href="{{ route('activity-events-list') }}" class="nav-link"><i
                                 class="fas fa-angle-right"></i>List of Activity & Events</a>
+                    </li>
+                </ul>
+            </li>
+            <!-- NM New 15-12-2026 -->
+            @endif
+            <li class="nav-item sidebar-nav-item">
+                <a href="#" class="nav-link"><i class="flaticon-open-book"></i><span>Notices</span></a>
+                <ul class="nav sub-group-menu">
+                    <li class="nav-item">
+                        <a href="{{ route('upload-notices') }}" class="nav-link"><i
+                                class="fas fa-angle-right"></i>Upload Notice
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('notices-list') }}" class="nav-link"><i class="fas fa-angle-right"></i>List of
+                            Notices</a>
                     </li>
                 </ul>
             </li>
