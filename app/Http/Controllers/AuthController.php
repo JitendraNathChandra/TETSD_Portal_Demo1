@@ -178,10 +178,22 @@ class AuthController extends Controller
         // Delete OTP so it cannot be reused
         DB::table('otp')->where('username', $email)->delete();
 
+        // ==========================================
+        // SINGLE ACTIVE WEB LOGIN JNC 
+        // ==========================================
+
         // Authenticate only after successful OTP
         Auth::login($user);
 
-        $request->session()->regenerate();
+        $request->session()->regenerate(); // Regenerate session ID
+
+        // JNC 16-12-2026 Delete all previous sessions belonging to this user
+        // Keep the current session untouched
+        DB::table('sessions')
+            ->where('user_id', $user->id)
+            ->where('id', '!=', $request->session()->getId())
+            ->delete();
+
 
         session()->forget([
             'otp_email',
